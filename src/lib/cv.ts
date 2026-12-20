@@ -43,91 +43,91 @@ export const facts: { value: Text; label: Text }[] = [
 			en: 'Central logging platform for Europe and China, with a team in Sweden and India',
 			sv: 'Central loggplattform för Europa och Kina, med team i Sverige och Indien'
 		}
-	},
-	{
-		value: { en: '8 years leading people', sv: '8 år som ledare' },
-		label: {
-			en: 'Daily operations, staffing and recruitment in retail, before engineering',
-			sv: 'Daglig drift, personal och rekrytering inom detaljhandeln, före teknikkarriären'
-		}
 	}
 ];
 
-export type Area = 'integration' | 'platform' | 'code' | 'leadership' | 'ai';
-
-/** `roll` ends the rolling sentence on the first screen. */
-export const areas: { id: Area; name: Text; roll: Text; summary: Text }[] = [
+/** "What I do". Readable without selecting anything. */
+export const blocks: { name: Text; claim: Text; body: Text; tech: string[] }[] = [
 	{
-		id: 'integration',
 		name: { en: 'Integration', sv: 'Integration' },
-		roll: { en: 'integration and API gateways', sv: 'integration och API-gateways' },
-		summary: {
-			en: 'APIs, messaging and the architecture that connects systems.',
-			sv: 'API:er, meddelandehantering och arkitekturen som binder ihop system.'
-		}
+		claim: { en: 'I connect systems that were never built to talk', sv: 'Jag kopplar ihop system som aldrig byggts för att prata' },
+		body: {
+			en: 'Reusable APIs behind API gateways, and reliable messaging between business systems. I design the architecture and write the code.',
+			sv: 'Återanvändbara API:er bakom API-gateways och pålitlig meddelandehantering mellan verksamhetssystem. Jag utformar arkitekturen och skriver koden.'
+		},
+		tech: ['Apache Camel', 'MuleSoft', 'AMQ Broker', 'API gateways', 'Java']
 	},
 	{
-		id: 'platform',
 		name: { en: 'Platform', sv: 'Plattform' },
-		roll: { en: 'Kubernetes platforms', sv: 'Kubernetesplattformar' },
-		summary: {
-			en: 'Kubernetes platforms with automation and self-service.',
-			sv: 'Kubernetesplattformar med automation och självservice.'
-		}
+		claim: { en: 'I make the path from commit to production boring', sv: 'Jag gör vägen från commit till produktion odramatisk' },
+		body: {
+			en: 'Kubernetes platforms with automated pipelines, GitOps and built-in observability, so developers can help themselves.',
+			sv: 'Kubernetesplattformar med automatiserade pipelines, GitOps och inbyggd observability, så att utvecklarna kan hjälpa sig själva.'
+		},
+		tech: ['OpenShift', 'K3s', 'Argo CD', 'Ansible', 'Elastic Stack']
 	},
 	{
-		id: 'code',
-		name: { en: 'Code & data', sv: 'Kod & data' },
-		roll: { en: 'code and data', sv: 'kod och data' },
-		summary: {
-			en: 'The languages and data stores behind the integrations.',
-			sv: 'Språken och datalagren bakom integrationerna.'
-		}
-	},
-	{
-		id: 'leadership',
 		name: { en: 'Leadership', sv: 'Ledarskap' },
-		roll: { en: 'technical leadership', sv: 'teknisk ledning' },
-		summary: {
-			en: 'People, product and technical direction.',
-			sv: 'Människor, produkt och teknisk riktning.'
-		}
-	},
-	{
-		id: 'ai',
-		name: { en: 'AI', sv: 'AI' },
-		roll: { en: 'safe, cost-effective AI', sv: 'säker, kostnadseffektiv AI' },
-		summary: {
-			en: 'Next: AI in production workflows, safe and cost-effective.',
-			sv: 'Nästa steg: AI i produktionsflöden, säkert och kostnadseffektivt.'
-		}
+		claim: { en: 'I turn many needs into one direction', sv: 'Jag gör många behov till en riktning' },
+		body: {
+			en: 'Product owner, technical lead and Scrum Master in engineering, after eight years of leading people in retail.',
+			sv: 'Produktägare, teknisk ledare och Scrum Master, efter åtta år som ledare inom detaljhandeln.'
+		},
+		tech: []
 	}
 ];
 
-export const skills = [
-	{ id: 'api', area: 'integration', name: { en: 'API design & strategy', sv: 'API-design & strategi' } },
-	{ id: 'gateway', area: 'integration', name: { en: 'API gateways', sv: 'API-gateways' } },
-	{ id: 'mulesoft', area: 'integration', name: { en: 'MuleSoft', sv: 'MuleSoft' } },
-	{ id: 'camel', area: 'integration', name: { en: 'Apache Camel', sv: 'Apache Camel' } },
-	{ id: 'messaging', area: 'integration', name: { en: 'ActiveMQ / AMQ Broker', sv: 'ActiveMQ / AMQ Broker' } },
-	{ id: 'security', area: 'integration', name: { en: 'TLS, mTLS & certificates', sv: 'TLS, mTLS & certifikat' } },
-	{ id: 'kubernetes', area: 'platform', name: { en: 'Kubernetes', sv: 'Kubernetes' } },
-	{ id: 'openshift', area: 'platform', name: { en: 'OpenShift', sv: 'OpenShift' } },
-	{ id: 'cicd', area: 'platform', name: { en: 'CI/CD', sv: 'CI/CD' } },
-	{ id: 'gitops', area: 'platform', name: { en: 'GitOps', sv: 'GitOps' } },
-	{ id: 'linux', area: 'platform', name: { en: 'Linux / Unix', sv: 'Linux / Unix' } },
-	{ id: 'ansible', area: 'platform', name: { en: 'Ansible', sv: 'Ansible' } },
-	{ id: 'elastic', area: 'platform', name: { en: 'Elastic Stack', sv: 'Elastic Stack' } },
-	{ id: 'java', area: 'code', name: { en: 'Java', sv: 'Java' } },
-	{ id: 'go', area: 'code', name: { en: 'Go', sv: 'Go' } },
-	{ id: 'sql', area: 'code', name: { en: 'SQL & data platforms', sv: 'SQL & dataplattformar' } },
-	{ id: 'python', area: 'code', name: { en: 'Python', sv: 'Python' } },
-	{ id: 'people', area: 'leadership', name: { en: 'Leading teams', sv: 'Leda team' } },
-	{ id: 'architecture', area: 'leadership', name: { en: 'Technical lead & architecture', sv: 'Teknisk ledning & arkitektur' } },
-	{ id: 'product', area: 'leadership', name: { en: 'Product ownership', sv: 'Produktägarskap' } }
-] as const satisfies { id: string; area: Area; name: Text }[];
-
-export type SkillId = (typeof skills)[number]['id'];
+/** Selected work. `entry` is the timeline entry with the details. */
+export const cases: { title: Text; before: Text; did: Text; after: Text; entry: string }[] = [
+	{
+		title: { en: 'From MuleSoft to Apache Camel', sv: 'Från MuleSoft till Apache Camel' },
+		before: {
+			en: 'Hundreds of integrations on a licensed platform, MuleSoft Anypoint.',
+			sv: 'Hundratals integrationer på en licensierad plattform, MuleSoft Anypoint.'
+		},
+		did: {
+			en: 'Responsible, together with the team, for replacing it with Apache Camel on Quarkus, an open source API gateway and in-house products.',
+			sv: 'Ansvarig, tillsammans med teamet, för att ersätta den med Apache Camel på Quarkus, en open source-baserad API-gateway och interna produkter.'
+		},
+		after: {
+			en: 'The move is under way, towards integrations built on open source.',
+			sv: 'Flytten pågår, mot integrationer som bygger på öppen källkod.'
+		},
+		entry: 'public'
+	},
+	{
+		title: { en: 'From Docker Swarm to Kubernetes', sv: 'Från Docker Swarm till Kubernetes' },
+		before: {
+			en: 'A national public-sector organisation ran its applications on Docker Swarm.',
+			sv: 'En nationell organisation i offentlig sektor körde sina applikationer på Docker Swarm.'
+		},
+		did: {
+			en: 'Installed a K3s platform for test and production, and moved the existing applications to it.',
+			sv: 'Installerade en K3s-plattform för test och produktion och flyttade de befintliga applikationerna dit.'
+		},
+		after: {
+			en: 'The applications run on Kubernetes, and I have run the platform since day one.',
+			sv: 'Applikationerna körs på Kubernetes, och jag har drivit plattformen sedan start.'
+		},
+		entry: 'k3s'
+	},
+	{
+		title: { en: 'From on-premises logging to the cloud', sv: 'Från loggning on-prem till molnet' },
+		before: {
+			en: 'A global truck manufacturer had its central logging platform for Europe and China in a traditional on-premises installation.',
+			sv: 'En global lastbilstillverkare hade sin centrala loggplattform för Europa och Kina i en traditionell on-prem-installation.'
+		},
+		did: {
+			en: 'Owned strategy, roadmap and delivery as product owner, with a team in Sweden and India.',
+			sv: 'Ansvarade för strategi, roadmap och leverans som produktägare, med ett team i Sverige och Indien.'
+		},
+		after: {
+			en: 'A cloud platform on Kubernetes, with a focus on scalability, automation and high availability.',
+			sv: 'En molnbaserad plattform på Kubernetes, med fokus på skalbarhet, automatisering och hög tillgänglighet.'
+		},
+		entry: 'logging'
+	}
+];
 
 export type Entry = {
 	id: string;
@@ -141,7 +141,6 @@ export type Entry = {
 	approx?: boolean;
 	summary: Text;
 	points: Record<Lang, string[]>;
-	skills: SkillId[];
 	tech: string[];
 };
 
@@ -174,7 +173,6 @@ export const entries: Entry[] = [
 				'Hanterar tjänster på Linuxservrar med Ansible.'
 			]
 		},
-		skills: ['api', 'gateway', 'mulesoft', 'camel', 'messaging', 'security', 'kubernetes', 'openshift', 'cicd', 'gitops', 'linux', 'ansible', 'elastic', 'java', 'architecture'],
 		tech: ['OpenShift', 'Kubernetes', 'Apache Camel', 'Quarkus', 'Mule 4', 'Anypoint Platform', 'Flex Gateway', 'AMQ Broker', 'Argo CD', 'Kustomize', 'Tekton', 'Jenkins', 'Ansible', 'Elastic Stack', 'RHEL', 'Java', 'Rust', 'mTLS', 'SHS', 'iipax']
 	},
 	{
@@ -200,7 +198,6 @@ export const entries: Entry[] = [
 				'Ansvarade för säkerhetsinitiativ och PoC:er samt spred kunskap om observability i organisationen.'
 			]
 		},
-		skills: ['kubernetes', 'elastic', 'people', 'product'],
 		tech: ['Elasticsearch', 'Kubernetes']
 	},
 	{
@@ -227,7 +224,6 @@ export const entries: Entry[] = [
 				'Hanterar tjänster på Linuxservrar med Ansible.'
 			]
 		},
-		skills: ['kubernetes', 'cicd', 'gitops', 'linux', 'ansible'],
 		tech: ['K3s', 'Kubernetes', 'Linux', 'Ansible', 'Traefik', 'Jenkins', 'Sonatype Nexus', 'GitOps']
 	},
 	{
@@ -253,7 +249,6 @@ export const entries: Entry[] = [
 				'Underhöll och förbättrade Anypoint-plattformen och dess gemensamma komponenter.'
 			]
 		},
-		skills: ['api', 'mulesoft', 'security', 'cicd', 'java', 'go', 'sql', 'architecture'],
 		tech: ['Mule 4', 'CloudHub', 'RAML', 'Java', 'Go', 'SQL Server', 'Docker', 'Bitbucket Pipelines', 'X.509']
 	},
 	{
@@ -280,7 +275,6 @@ export const entries: Entry[] = [
 				'Kartlade data mellan SAP, Salesforce och andra kritiska system mot en kanonisk modell.'
 			]
 		},
-		skills: ['api', 'sql', 'architecture'],
 		tech: ['API Management', 'OpenAPI', 'Snowflake', 'SAP', 'Salesforce', 'Postman']
 	},
 	{
@@ -298,7 +292,6 @@ export const entries: Entry[] = [
 			en: ['Implemented new requirements in existing applications.', 'Built new integrations and applications.'],
 			sv: ['Implementerade nya krav i befintliga applikationer.', 'Byggde nya integrationer och applikationer.']
 		},
-		skills: ['camel', 'java', 'python', 'sql', 'linux'],
 		tech: ['Java 11', 'Apache Camel', 'PostgreSQL', 'Python', 'XML/XSLT', 'SoapUI']
 	},
 	{
@@ -316,7 +309,6 @@ export const entries: Entry[] = [
 			en: ['Led the team’s agile work as Scrum Master.', 'Developed new key features for the test product.'],
 			sv: ['Ledde teamets agila arbete som Scrum Master.', 'Utvecklade nya nyckelfunktioner i testprodukten.']
 		},
-		skills: ['java', 'go', 'linux', 'people'],
 		tech: ['Go', 'Java', 'C', 'Unix', 'Jira', 'Scrum']
 	},
 	{
@@ -330,7 +322,6 @@ export const entries: Entry[] = [
 			sv: 'Konsult inom integration och plattform med bas i Karlstad. Uppdragen ovan sedan september 2021 har utförts här.'
 		},
 		points: { en: [], sv: [] },
-		skills: [],
 		tech: []
 	},
 	{
@@ -345,7 +336,6 @@ export const entries: Entry[] = [
 			sv: 'Konsult, med uppdrag inom telekom.'
 		},
 		points: { en: [], sv: [] },
-		skills: [],
 		tech: []
 	},
 	{
@@ -360,7 +350,6 @@ export const entries: Entry[] = [
 			sv: 'Tog fram ett internt testsystem för värmepumpar, med en prototyp för styrning och körning av tester.'
 		},
 		points: { en: [], sv: [] },
-		skills: [],
 		tech: []
 	},
 	{
@@ -375,7 +364,6 @@ export const entries: Entry[] = [
 			sv: 'Programmering, operativsystem, datakommunikation och databasteknik. Examensarbetet var en plattform för kontinuerlig integration.'
 		},
 		points: { en: [], sv: [] },
-		skills: [],
 		tech: []
 	},
 	{
@@ -401,7 +389,6 @@ export const entries: Entry[] = [
 				'Genomförde ledarskapsutbildning 2016.'
 			]
 		},
-		skills: ['people'],
 		tech: []
 	}
 ];
@@ -425,32 +412,19 @@ export const extras: { title: Text; body: Text }[] = [
 ];
 
 export const ui = {
-	rollLead: { en: 'I work inside your team on', sv: 'Jag arbetar i ert team med' },
 	now: { en: 'Now', sv: 'Nu' },
 	next: { en: 'Next', sv: 'Nästa' },
 	email: { en: 'Email me', sv: 'Mejla mig' },
 	pdf: { en: 'Save as PDF', sv: 'Spara som PDF' },
 	skills: { en: 'What I do', sv: 'Det här gör jag' },
-	chips: { en: 'Select a skill to see where I used it. It also lights up in the timeline.', sv: 'Välj en kompetens för att se var jag använt den. Den markeras också i tidslinjen.' },
-	mapHint: { en: 'Select a skill to see where I used it', sv: 'Välj en kompetens för att se var jag använt den' },
-	latest: { en: 'most recently', sv: 'senast' },
-	pause: { en: 'Pause motion', sv: 'Pausa rörelse' },
-	play: { en: 'Play motion', sv: 'Spela rörelse' },
 	systems: { en: 'Systems and standards I have worked with', sv: 'System och standarder jag har arbetat med' },
-	partHint: { en: 'Select a part of the diagram to see what it does and what I did with it.', sv: 'Välj en del i diagrammet för att se vad den gör och vad jag gjort med den.' },
-	partHintAi: { en: 'Select a part of the diagram to see what it does and how I approach it.', sv: 'Välj en del i diagrammet för att se vad den gör och hur jag tänker kring den.' },
-	partWhat: { en: 'What it does', sv: 'Vad den gör' },
-	partMove: { en: 'The move', sv: 'Flytten' },
-	partDid: { en: 'What I did', sv: 'Vad jag gjort' },
-	partIdea: { en: 'How I approach it', sv: 'Så tänker jag' },
-	partWhy: { en: 'Why it was chosen', sv: 'Varför den valdes' },
-	partIn: { en: 'In', sv: 'In' },
-	partOut: { en: 'Out', sv: 'Ut' },
-	partStack: { en: 'Stack', sv: 'Teknik' },
-	partWhere: { en: 'Where', sv: 'Var' },
 	andMore: { en: 'and many more', sv: 'och många fler' },
-	connected: { en: 'Systems', sv: 'System' },
-	clear: { en: 'Clear selection', sv: 'Rensa val' },
+	diagram: { en: 'A typical integration platform, the kind I build and run', sv: 'En typisk integrationsplattform, av det slag jag bygger och driver' },
+	work: { en: 'Selected work', sv: 'Utvalda uppdrag' },
+	before: { en: 'Starting point', sv: 'Utgångsläge' },
+	did: { en: 'What I did', sv: 'Vad jag gjorde' },
+	after: { en: 'Result', sv: 'Resultat' },
+	details: { en: 'See it in the timeline', sv: 'Se i tidslinjen' },
 	timeline: { en: 'Timeline', sv: 'Tidslinje' },
 	timelineIntro: {
 		en: 'Select a row for what I did and the technology behind it.',
@@ -458,10 +432,6 @@ export const ui = {
 	},
 	assignments: { en: 'Assignments', sv: 'Uppdrag' },
 	background: { en: 'Employment & education', sv: 'Anställningar & utbildning' },
-	rangeLabel: { en: 'Time range', sv: 'Tidsperiod' },
-	rangeTech: { en: 'Since 2019', sv: 'Sedan 2019' },
-	rangeAll: { en: 'Since 2009', sv: 'Sedan 2009' },
-	highlighting: { en: 'Highlighting', sv: 'Markerar' },
 	ongoing: { en: 'now', sv: 'nu' },
 	more: { en: 'More about me', sv: 'Mer om mig' },
 	contact: { en: 'Let’s talk', sv: 'Hör av dig' },

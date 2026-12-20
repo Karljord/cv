@@ -1,48 +1,26 @@
 <script lang="ts">
-	import { AS_OF, entries, skills, ui, type Entry, type Lang, type SkillId } from '#lib/cv.ts';
+	import { AS_OF, entries, ui, type Lang } from '#lib/cv.ts';
 	import { endOf, formatPeriod, month } from '#lib/time.ts';
 
-	let {
-		lang,
-		selected,
-		onclear,
-		open = $bindable()
-	}: { lang: Lang; selected: SkillId | null; onclear: () => void; open: string | null } = $props();
-
-	let from = $state(2019);
+	let { lang, open = $bindable() }: { lang: Lang; open: string | null } = $props();
 
 	const groups = [
 		{ name: ui.assignments, items: entries.filter((e) => e.kind === 'assignment') },
 		{ name: ui.background, items: entries.filter((e) => e.kind === 'background') }
 	];
 
-	const start = $derived(from * 12);
+	/** The axis starts here. Earlier entries show their years as text. */
+	const FROM = 2019;
+	const start = FROM * 12;
 	const end = month(AS_OF) + 1;
-	const years = $derived(
-		Array.from({ length: 2027 - from }, (_, i) => from + i).filter((y) => from === 2019 || (y - from) % 3 === 0)
-	);
+	const years = Array.from({ length: Math.ceil(end / 12) - FROM }, (_, i) => FROM + i);
 	const pct = (m: number) => ((Math.max(m, start) - start) / (end - start)) * 100;
-	const skillName = $derived(skills.find((s) => s.id === selected)?.name[lang]);
-	const dimmed = (e: Entry) => selected !== null && !e.skills.includes(selected);
 </script>
 
 <section class="section" id="timeline">
 	<div class="wrap">
 		<h2 data-station>{ui.timeline[lang]}</h2>
 		<p class="intro no-print">{ui.timelineIntro[lang]}</p>
-
-		<div class="controls no-print">
-			<div class="range" role="group" aria-label={ui.rangeLabel[lang]}>
-				<button aria-pressed={from === 2019} onclick={() => (from = 2019)}>{ui.rangeTech[lang]}</button>
-				<button aria-pressed={from === 2009} onclick={() => (from = 2009)}>{ui.rangeAll[lang]}</button>
-			</div>
-			{#if selected}
-				<p>
-					{ui.highlighting[lang]} <strong>{skillName}</strong>
-					<button class="clear" onclick={onclear}>{ui.clear[lang]}</button>
-				</p>
-			{/if}
-		</div>
 
 		<div class="axis mono no-print" aria-hidden="true">
 			<div>
@@ -54,7 +32,7 @@
 			<h3>{group.name[lang]}</h3>
 			<ul>
 				{#each group.items as e (e.id)}
-					<li id={e.id} class={{ dimmed: dimmed(e), open: open === e.id }}>
+					<li id={e.id} class={{ open: open === e.id }}>
 						<button
 							class="row"
 							aria-expanded={open === e.id}
@@ -72,7 +50,6 @@
 									<b
 										class={{
 											ongoing: !e.end,
-											hit: selected !== null && !dimmed(e),
 											cut: month(e.start) < start
 										}}
 										style:left="{pct(month(e.start))}%"
@@ -100,12 +77,6 @@
 
 <style>
 	section { background: var(--paper); }
-	.controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; margin-top: 1.5rem; min-height: 2.75rem; }
-	.range { display: flex; border: 1.5px solid var(--night); border-radius: 6px; overflow: hidden; }
-	.range button { border: 0; background: none; padding: 0 1rem; min-height: 2.6rem; font-weight: 600; }
-	.range button:focus-visible { outline-offset: -4px; }
-	.range [aria-pressed='true'] { background: var(--night); color: var(--on-night); }
-	.clear { border: 0; background: none; padding: 0.6rem 0.4rem; text-decoration: underline; text-underline-offset: 0.2em; }
 
 	/* Axis and rows share one column grid so the years line up with the bars. */
 	.axis, .row { display: grid; grid-template-columns: 19rem minmax(0, 1fr) 1.25rem; column-gap: 1.5rem; }
@@ -130,9 +101,7 @@
 	.lane b { position: absolute; top: calc(50% - 8px); height: 16px; min-width: 6px; border-radius: 4px; background: var(--spruce); transition: left 0.35s, width 0.35s, opacity 0.2s; }
 	.lane b.ongoing { border-radius: 4px 0 0 4px; }
 	.lane b.cut { border-top-left-radius: 0; border-bottom-left-radius: 0; }
-	.lane b.hit { background: var(--copper); }
 	.lane em { position: absolute; top: calc(50% - 0.7em); background: var(--paper); padding-right: 0.5rem; font-style: normal; font-size: 0.95rem; color: var(--ink-soft); }
-	.dimmed .lane b { opacity: 0.22; }
 
 	@supports (animation-timeline: view()) {
 		@media (prefers-reduced-motion: no-preference) {

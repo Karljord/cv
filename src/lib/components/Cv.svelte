@@ -1,20 +1,16 @@
 <script lang="ts">
-	import { entries, extras, person, ui, type Lang, type SkillId } from '#lib/cv.ts';
-	import type { PanelId } from '#lib/panels.ts';
+	import { extras, person, ui, type Lang } from '#lib/cv.ts';
 	import { tick } from 'svelte';
 	import Intro from './Intro.svelte';
 	import River from './River.svelte';
 	import Hero from './Hero.svelte';
 	import Skills from './Skills.svelte';
+	import Work from './Work.svelte';
 	import Timeline from './Timeline.svelte';
 
 	let { lang }: { lang: Lang } = $props();
 
-	let selected = $state<SkillId | null>(null);
-	let panel = $state<PanelId>('integration');
-	let paused = $state(false);
-	let open = $state<string | null>(entries[0].id);
-
+	let open = $state<string | null>(null);
 	let jumping = $state(false);
 
 	/** Opens a timeline entry and goes to it, skipping the row animation so the target doesn't move. */
@@ -40,18 +36,12 @@
 
 <Intro />
 <a class="skip no-print" href="#skills">{ui.skip[lang]}</a>
-<div class={['page', { paused, jumping }]}>
-<Hero
-	{lang}
-	bind:paused
-	onpick={(area, skill) => {
-		panel = area;
-		selected = skill;
-	}}
-/>
+<div class={['page', { jumping }]}>
+<Hero {lang} />
 <main>
-	<Skills {lang} bind:panel {selected} onselect={(id) => (selected = id)} onopen={goTo} />
-	<Timeline {lang} {selected} onclear={() => (selected = null)} bind:open />
+	<Skills {lang} />
+	<Work {lang} onopen={goTo} />
+	<Timeline {lang} bind:open />
 
 	<section class="section">
 		<div class="wrap">
@@ -75,7 +65,6 @@
 
 <style>
 	.page { position: relative; }
-	.paused :global(.loop) { animation-play-state: paused; }
 	.jumping :global(.detail) { transition: none !important; }
 	.skip { position: absolute; left: -999px; z-index: 5; background: var(--paper); padding: 0.75rem 1rem; }
 	.skip:focus { left: 1rem; top: 1rem; }

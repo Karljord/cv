@@ -3,8 +3,8 @@
 	import { smooth, type Point } from '#lib/landscape.ts';
 
 	/**
-	 * Klarälven: rises among the hills, bends past the first screen and runs down the page to the contact details,
-	 * with data travelling along it. Decorative, measured from the layout once the page has loaded.
+	 * Klarälven: rises among the hills, bends past the first screen and runs down the page to the contact details.
+	 * Decorative, measured from the layout once the page has loaded.
 	 */
 	let el: SVGSVGElement;
 	let size = $state({ w: 0, h: 0 });
@@ -120,7 +120,6 @@
 			<path class="branch" d="M{s.x} {s.y}H{s.to}" />
 			<circle cx={s.x} cy={s.y} r="5" />
 		{/each}
-		<path class="data loop" {d} />
 	{/if}
 </svg>
 
@@ -132,8 +131,6 @@
 	.glow { stroke: #62b8a0; stroke-width: 10; opacity: 0.2; }
 	.branch { stroke: #62b8a0; stroke-width: 2; }
 	circle { fill: #e08a3c; stroke: #f4f7f5; stroke-width: 1.5; }
-	.data { stroke: #e08a3c; stroke-width: 6.5; stroke-dasharray: 0.1 279.9; animation: flow 5s linear infinite; }
-	@keyframes flow { to { stroke-dashoffset: -280; } }
 
 	/* The river fills as you scroll. */
 	@supports (animation-timeline: scroll()) {
@@ -142,5 +139,4 @@
 		}
 	}
 	@keyframes fill { from { stroke-dashoffset: var(--from); } to { stroke-dashoffset: 0; } }
-	@media (prefers-reduced-motion: reduce) { .data { display: none; } }
 </style>
