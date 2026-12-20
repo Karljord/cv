@@ -122,8 +122,8 @@ export const cases: { title: Text; before: Text; did: Text; after: Text; entry: 
 			sv: 'Ansvarade för strategi, roadmap och leverans som produktägare, med ett team i Sverige och Indien.'
 		},
 		after: {
-			en: 'A cloud platform on Kubernetes, with a focus on scalability, automation and high availability.',
-			sv: 'En molnbaserad plattform på Kubernetes, med fokus på skalbarhet, automatisering och hög tillgänglighet.'
+			en: 'The move to a cloud platform on Kubernetes was under way when I left, with a focus on scalability, automation and high availability.',
+			sv: 'Flytten till en molnbaserad plattform på Kubernetes pågick när jag lämnade, med fokus på skalbarhet, automatisering och hög tillgänglighet.'
 		},
 		entry: 'logging'
 	}
