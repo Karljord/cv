@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { extras, person, ui, type Lang } from '#lib/cv.ts';
-	import { tick } from 'svelte';
+	import { entries, extras, person, ui, type Lang } from '#lib/cv.ts';
+	import { onMount, tick } from 'svelte';
 	import Intro from './Intro.svelte';
 	import River from './River.svelte';
 	import Hero from './Hero.svelte';
@@ -23,6 +23,12 @@
 		row?.querySelector('button')?.focus({ preventScroll: true });
 		requestAnimationFrame(() => (jumping = false));
 	}
+
+	// A link to a timeline entry, for example from the platform page, also opens it.
+	onMount(() => {
+		const id = location.hash.slice(1);
+		if (entries.some((e) => e.id === id)) goTo(id);
+	});
 
 	const title = $derived(`${person.name}, ${person.title} | ${person.approach}`);
 </script>

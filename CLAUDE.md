@@ -1,6 +1,6 @@
 # CV site for Leo Jordansson
 
-Interactive CV, prerendered to static files. English at `/`, Swedish at `/sv/`. Current state, open questions and next steps are in `STATUS.md`, which is git-ignored and only exists locally. Read it first if it's there, and update it when you finish something.
+Interactive CV, prerendered to static files. English at `/`, Swedish at `/sv/`, plus a second page at `/platform/` and `/sv/platform/`. Current state, open questions and next steps are in `STATUS.md`, which is git-ignored and only exists locally. Read it first if it's there, and update it when you finish something.
 
 ## Commands
 
@@ -21,12 +21,12 @@ Run both `check` and `build` before calling something done: the dev server toler
 
 ## Design direction
 
-Värmland at dusk: forest ridges, mist, sun behind the portrait, and a river running down the page. It should signal a calm, senior professional with technical depth. The main reader is a recruiter or client who skims: they should get the picture within 10 seconds, without selecting anything. Technical detail lives in the timeline.
+Värmland at dusk: forest ridges, mist, sun behind the portrait, and a river running down the page. It should signal a calm, senior professional with technical depth. The main reader is a recruiter or client who skims: they should get the picture within 10 seconds, without selecting anything. Technical detail lives in the timeline and on the second page, `/platform/`.
 
-Leo has asked for **less** visual noise several times. These were tried and removed, so don't bring them back: competence map, rolling sentence, tabs with a diagram each, skill buttons, systems line on the first screen, moving dots, contour lines, background grid, Karlstad label with coordinates, year bars for skills.
+Leo has asked for **less** visual noise several times. These were tried and removed, so don't bring them back: competence map, rolling sentence, tabs with a diagram each, skill buttons, systems line on the first screen, contour lines, background grid, Karlstad label with coordinates, year bars for skills.
 
 - Say each thing once. Before adding something, check where the page already says it.
-- Nothing moves on its own after the page has loaded. The river fills as you scroll.
+- The only thing that moves on its own after the page has loaded is the dots on the river. The river also fills as you scroll.
 - The first screen (hero and proof points) should fit in 1440×900 without scrolling.
 - Headings and body text use Schibsted Grotesk. The `.mono` class (Red Hat Mono) is only for technical details: systems, technology, dates and diagram labels.
 - Colours are variables in `src/app.css`. "What I do" overrides them for its dark theme at the top of the styles in `Skills.svelte`.
@@ -36,12 +36,13 @@ Leo has asked for **less** visual noise several times. These were tried and remo
 | File | What |
 |---|---|
 | `src/lib/cv.ts` | All texts: person, proof points, blocks in "What I do", selected work, timeline entries, interface texts. Bump `AS_OF` when updating |
-| `src/lib/diagram.ts` | The one diagram, and `systems` (shown in the PDF) |
+| `src/lib/diagram.ts` | The diagram on the platform page, the text behind each part (optional `why` adds "Why it was chosen"), and `systems` (also in the PDF) |
 | `src/lib/landscape.ts` | Generates the forest ridges, and `smooth()` for curves |
 | `Cv.svelte` | Page, and which timeline entry is open |
 | `Intro.svelte` + script in `src/app.html` | Start-up screen: once per browser tab, skipped by any input |
 | `Hero.svelte` | First screen |
 | `Skills.svelte`, `Work.svelte`, `Timeline.svelte` | "What I do", "Selected work" and the timeline |
+| `Platform.svelte` | Second page, `/platform/` and `/sv/platform/`: the diagram with selectable parts |
 | `Net.svelte` | Nodes and links for the diagram |
 | `River.svelte` | Measures the layout and draws the river. Headings with `data-station` get a marker |
 

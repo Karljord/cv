@@ -3,8 +3,8 @@
 	import { smooth, type Point } from '#lib/landscape.ts';
 
 	/**
-	 * Klarälven: rises among the hills, bends past the first screen and runs down the page to the contact details.
-	 * Decorative, measured from the layout once the page has loaded.
+	 * Klarälven: rises among the hills, bends past the first screen and runs down the page to the contact details,
+	 * with data travelling along it. Decorative, measured from the layout once the page has loaded.
 	 */
 	let el: SVGSVGElement;
 	let size = $state({ w: 0, h: 0 });
@@ -83,8 +83,23 @@
 			const on = (k: 0 | 1) => (1 - t) ** 3 * q[k] + 3 * (1 - t) ** 2 * t * c1[k] + 3 * (1 - t) * t * t * c2[k] + t ** 3 * [x(join), join][k];
 			line.push([on(0), on(1)]);
 		}
-		for (let at = join + 30; at < end - 60; at += 30) line.push([x(at), at]);
-		line.push([x(end - 40), end - 40], roomy ? [bank + 12, end] : [bank, end - 10], roomy ? [edge - 14, end] : [bank, end]);
+		const last = heads[heads.length - 1].at;
+		const stop = roomy ? last : end;
+		for (let at = join + 30; at < stop - 15; at += 30) line.push([x(at), at]);
+		line.push([x(stop), stop]);
+		if (roomy) {
+			// From the last heading the river turns to the address in one even arc, leaving in the direction it arrives.
+			const a: Point = [x(last), last];
+			const z: Point = [edge - 14, end];
+			const drop = (z[1] - a[1]) * 0.55;
+			const c1: Point = [a[0] + (x(last + 1) - a[0]) * drop, a[1] + drop];
+			const c2: Point = [z[0] - (z[0] - a[0]) * 0.55, z[1]];
+			for (let i = 1; i <= 12; i++) {
+				const t = i / 12;
+				const on = (k: 0 | 1) => (1 - t) ** 3 * a[k] + 3 * (1 - t) ** 2 * t * c1[k] + 3 * (1 - t) * t * t * c2[k] + t ** 3 * z[k];
+				line.push([on(0), on(1)]);
+			}
+		}
 
 		size = { w, h: box.height };
 		d = smooth(line);
@@ -120,6 +135,7 @@
 			<path class="branch" d="M{s.x} {s.y}H{s.to}" />
 			<circle cx={s.x} cy={s.y} r="5" />
 		{/each}
+		<path class="data" {d} />
 	{/if}
 </svg>
 
@@ -131,6 +147,8 @@
 	.glow { stroke: #62b8a0; stroke-width: 10; opacity: 0.2; }
 	.branch { stroke: #62b8a0; stroke-width: 2; }
 	circle { fill: #e08a3c; stroke: #f4f7f5; stroke-width: 1.5; }
+	.data { stroke: #e08a3c; stroke-width: 6.5; stroke-dasharray: 0.1 279.9; animation: flow 5s linear infinite; }
+	@keyframes flow { to { stroke-dashoffset: -280; } }
 
 	/* The river fills as you scroll. */
 	@supports (animation-timeline: scroll()) {
@@ -139,4 +157,5 @@
 		}
 	}
 	@keyframes fill { from { stroke-dashoffset: var(--from); } to { stroke-dashoffset: 0; } }
+	@media (prefers-reduced-motion: reduce) { .data { display: none; } }
 </style>

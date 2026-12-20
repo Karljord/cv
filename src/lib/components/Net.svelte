@@ -1,6 +1,6 @@
 <script lang="ts" module>
 	export type NetNode = { id: string; x: number; y: number };
-	export type NetEdge = { from: string; to: string };
+	export type NetEdge = { from: string; to: string; lit?: boolean };
 </script>
 
 <script lang="ts" generics="N extends NetNode">
@@ -37,7 +37,7 @@
 <div class="net" style:aspect-ratio="{w} / {h}">
 	<svg viewBox="0 0 {w} {h}" aria-hidden="true">
 		{#each edges as e, i (`${e.from}-${e.to}`)}
-			<path class="link" d={path(e)} pathLength="100" style:--i={i} />
+			<path class={['link', { lit: e.lit }]} d={path(e)} pathLength="100" style:--i={i} />
 		{/each}
 	</svg>
 	{#each nodes as n, i (n.id)}
@@ -52,6 +52,7 @@
 	svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 	path { fill: none; stroke-linecap: round; }
 	.link { stroke: var(--link, #4d7568); stroke-width: 1.5; stroke-dasharray: 100; animation: draw 0.9s ease-out backwards; animation-delay: calc(0.15s + var(--i) * 45ms); transition: opacity 0.7s, stroke 0.3s; }
+	.link.lit { stroke: var(--lit, var(--spruce)); stroke-width: 2.5; }
 
 	.node { position: absolute; translate: -50% -50%; width: max-content; }
 	.pop { animation: pop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.2) backwards; animation-delay: calc(var(--i) * 45ms); }

@@ -20,7 +20,7 @@
 <section class="section" id="timeline">
 	<div class="wrap">
 		<h2 data-station>{ui.timeline[lang]}</h2>
-		<p class="intro no-print">{ui.timelineIntro[lang]}</p>
+		<p class="section-intro no-print">{ui.timelineIntro[lang]}</p>
 
 		<div class="axis mono no-print" aria-hidden="true">
 			<div>

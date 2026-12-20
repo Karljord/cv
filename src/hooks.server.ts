@@ -4,5 +4,5 @@ import type { Handle } from '@sveltejs/kit/hooks';
 export const handle: Handle = ({ event, resolve }) =>
 	resolve(event, {
 		transformPageChunk: ({ html }) =>
-			html.replace('%lang%', /\/sv\/?$/.test(event.url.pathname) ? 'sv' : 'en')
+			html.replace('%lang%', event.route.id?.startsWith('/sv') ? 'sv' : 'en')
 	});
