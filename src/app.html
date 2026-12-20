@@ -7,11 +7,11 @@
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
 		%sveltekit.head%
 		<script>
-			// Start-up screen: once per visit, skipped by any input, deep link, reduced motion or on the skills page.
+			// Start-up screen: once per visit, skipped by any input, deep link or reduced motion.
 			(function () {
 				var root = document.documentElement;
 				try {
-					if (/\/skills\/?$/.test(location.pathname) || sessionStorage.getItem('intro') || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+					if (sessionStorage.getItem('intro') || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 					sessionStorage.setItem('intro', '1');
 				} catch (e) {
 					return;

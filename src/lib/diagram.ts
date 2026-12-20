@@ -3,7 +3,7 @@ import type { Text } from './cv.ts';
 /** `col` 0–4 runs along the flow, `row` is the position across it (0–1). `core` is what Leo builds and runs. */
 export type FlowNode = { id: string; col: number; row: number; label: Text; core?: boolean };
 
-/** Systems and standards worked with. Shown on the skills page and in the PDF. */
+/** Systems and standards worked with. Shown in the PDF. */
 export const systems: { name: Text; items: (Text | string)[] }[] = [
 	{ name: { en: 'Business systems', sv: 'Affärssystem' }, items: ['SAP', 'Salesforce', 'ServiceNow', 'IFS', { en: 'Payment systems', sv: 'Betalsystem' }, { en: 'HR systems', sv: 'HR-system' }, { en: 'Legacy systems', sv: 'Äldre system' }] },
 	{ name: { en: 'Public sector', sv: 'Offentlig sektor' }, items: ['SHS', 'iipax', 'Safelink', { en: 'Healthcare data', sv: 'Vårddata' }] },

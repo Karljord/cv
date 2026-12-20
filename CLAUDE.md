@@ -1,6 +1,6 @@
 # CV site for Leo Jordansson
 
-Interactive CV, prerendered to static files. English at `/`, Swedish at `/sv/`, plus a second page at `/skills/` and `/sv/skills/`. Current state, open questions and next steps are in `STATUS.md`, which is git-ignored and only exists locally. Read it first if it's there, and update it when you finish something.
+Interactive CV, prerendered to static files. English at `/`, Swedish at `/sv/`. Current state, open questions and next steps are in `STATUS.md`, which is git-ignored and only exists locally. Read it first if it's there, and update it when you finish something.
 
 ## Commands
 
@@ -21,9 +21,9 @@ Run both `check` and `build` before calling something done: the dev server toler
 
 ## Design direction
 
-Värmland at dusk: forest ridges, mist, sun behind the portrait, and a river running down the page. It should signal a calm, senior professional with technical depth. The main reader is a recruiter or client who skims: they should get the picture within 10 seconds, without selecting anything. Technical detail lives in the timeline and on the second page, `/skills/`.
+Värmland at dusk: forest ridges, mist, sun behind the portrait, and a river running down the page. It should signal a calm, senior professional with technical depth. The main reader is a recruiter or client who skims: they should get the picture within 10 seconds, without selecting anything. Technical detail lives in the timeline, and in the competence map that opens from the portrait.
 
-Leo has asked for **less** visual noise several times. These were tried and removed, so don't bring them back: competence map on the first screen (it has its own page), rolling sentence, tabs with a diagram each, skill buttons, systems line on the first screen, contour lines, background grid, Karlstad label with coordinates, year bars for skills.
+Leo has asked for **less** visual noise several times. These were tried and removed, so don't bring them back: an always visible competence map (it only opens on demand), rolling sentence, tabs with a diagram each, skill buttons, systems line on the first screen, contour lines, background grid, Karlstad label with coordinates, year bars for skills.
 
 - Say each thing once on the CV page. Before adding something, check where it already says it.
 - The only thing that moves on its own after the page has loaded is the dots on the river. The river also fills as you scroll.
@@ -36,13 +36,13 @@ Leo has asked for **less** visual noise several times. These were tried and remo
 | File | What |
 |---|---|
 | `src/lib/cv.ts` | All texts: person, proof points, blocks in "What I do", selected work, timeline entries, interface texts. Bump `AS_OF` when updating |
-| `src/lib/diagram.ts` | The diagram in "What I do", and `systems` (skills page and PDF) |
+| `src/lib/diagram.ts` | The diagram in "What I do", and `systems` (only in the PDF) |
 | `src/lib/landscape.ts` | Generates the forest ridges, and `smooth()` for curves |
 | `Cv.svelte` | Page, and which timeline entry is open |
 | `Intro.svelte` + script in `src/app.html` | Start-up screen: once per browser tab, skipped by any input |
 | `Hero.svelte` | First screen |
 | `Skills.svelte`, `Work.svelte`, `Timeline.svelte` | "What I do", "Selected work" and the timeline |
-| `Competences.svelte` | Second page, `/skills/` and `/sv/skills/`: the competence map. A new skill needs a position in both `wide` and `narrow` |
+| `CompetenceMap.svelte` | The portrait, and the map that opens around it: on hover or click on wide screens, on tap elsewhere. A new skill needs a position in both `wide` and `narrow` |
 | `Net.svelte` | Nodes and links, used by the diagram and the map |
 | `River.svelte` | Measures the layout and draws the river. Headings with `data-station` get a marker |
 

@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { blocks, person, ui, type Lang } from '#lib/cv.ts';
 	import { edges, nodes, systems, type FlowNode } from '#lib/diagram.ts';
 	import Net from './Net.svelte';
@@ -36,8 +35,6 @@
 			<figcaption>{ui.diagram[lang]}</figcaption>
 		</figure>
 
-		<a class="more no-print" href={resolve(lang === 'sv' ? 'sv/skills/' : 'skills/')}>{ui.mapLink[lang]}</a>
-
 		<p class="next"><strong>{ui.next[lang]}:</strong> {person.next[lang]}</p>
 		<p class="print-only sys"><strong>{ui.systems[lang]}:</strong> {systems.flatMap((g) => g.items.map((t) => (typeof t === 'string' ? t : t[lang]))).join(', ')} {ui.andMore[lang]}</p>
 	</div>
@@ -64,8 +61,7 @@
 	.box { display: block; padding: 0.6rem 0.95rem; border-radius: 6px; background: var(--paper); border: 1.5px solid var(--line); font-size: 0.95rem; font-weight: 600; text-align: center; line-height: 1.2; }
 	.core { background: var(--night); border-color: var(--spruce); }
 
-	.more { display: inline-block; margin-top: 2.5rem; padding-block: 0.5rem; font-size: 1.1rem; font-weight: 600; text-decoration-color: var(--copper); text-underline-offset: 0.3em; }
-	.next { margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 1.15rem; }
+	.next { margin-top: 3.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 1.15rem; }
 
 	@media (max-width: 60rem) {
 		.blocks { grid-template-columns: 1fr; max-width: 38rem; }

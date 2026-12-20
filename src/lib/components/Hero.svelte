@@ -2,9 +2,12 @@
 	import { resolve } from '$app/paths';
 	import { entries, facts, person, ui, type Lang } from '#lib/cv.ts';
 	import { client } from '#lib/time.ts';
+	import CompetenceMap from './CompetenceMap.svelte';
 	import { H, W, ridges } from '#lib/landscape.ts';
 
-	let { lang }: { lang: Lang } = $props();
+	let { lang, onopen }: { lang: Lang; onopen: (entryId: string) => void } = $props();
+
+	let mapOpen = $state(false);
 
 	// Optional: src/lib/assets/portrait.jpg (or .png/.webp). Without it the text stands alone.
 	const portrait = Object.values(
@@ -32,7 +35,7 @@
 			</a>
 		</nav>
 
-		<div class="top">
+		<div class={['top', { open: mapOpen }]}>
 			<div class="who">
 				<h1>{person.name}</h1>
 				<p class="title">{person.title}<span>{person.approach}</span></p>
@@ -44,7 +47,7 @@
 				</div>
 				<p class="print-only mail">{person.email}</p>
 			</div>
-			{#if portrait}<div class="face"><img src={portrait} alt={ui.portrait[lang]} /></div>{/if}
+			{#if portrait}<CompetenceMap {lang} {portrait} {onopen} bind:open={mapOpen} />{/if}
 		</div>
 	</div>
 </header>
@@ -65,9 +68,9 @@
 	nav { display: flex; justify-content: flex-end; padding-block: 0.6rem; }
 	nav a { padding: 0.6rem 0; font-weight: 600; text-underline-offset: 0.25em; }
 
-	.top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: center; padding-top: 1.5rem; }
+	.top { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: 2rem; align-items: center; padding-top: 1.5rem; }
 	.who { animation: enter 0.6s ease-out backwards; }
-	h1 { font-size: clamp(2.6rem, 6vw, 4.75rem); font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
+	h1 { font-size: clamp(2.6rem, 6vw, 3.9rem); font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
 	.title { font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 600; margin-top: 1rem; line-height: 1.3; }
 	.title span { display: block; color: var(--ink-soft); font-weight: 500; }
 	.pitch { margin-top: 1.6rem; max-width: 34rem; font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.4; font-weight: 500; }
@@ -75,34 +78,24 @@
 	.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin-top: 1.75rem; }
 	.quiet { border: 0; background: none; padding: 0.6rem 0; min-height: 2.75rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.25em; }
 
-	/* The sun comes up behind the portrait. */
-	.face { position: relative; padding: 3rem; }
-	.face::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #fbdfae; animation: sunrise 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
-	img { position: relative; display: block; width: 18rem; height: 18rem; border-radius: 50%; object-fit: cover; border: 5px solid var(--paper); }
-
 	.facts { background: var(--night); color: var(--on-night); padding-block: 1.5rem clamp(2rem, 3vw, 2.5rem); }
 	.facts ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 3.5rem; }
 	.facts strong { display: block; font-size: 1.3rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
 	.facts span { display: block; margin-top: 0.4rem; line-height: 1.45; color: var(--on-night-soft); }
 
 	@keyframes lift { from { transform: translateY(90px); } }
-	@keyframes sunrise { from { transform: translateY(14rem) scale(0.8); opacity: 0; } }
 	@keyframes enter { from { opacity: 0; translate: 0 16px; } }
 
-	@media (max-width: 60rem) { .face { padding: 2rem; } img { width: 13rem; height: 13rem; } .top { column-gap: 2rem; } }
+	/* Too narrow for text and map side by side: the portrait sits beside the text, the open map gets its own row. */
+	@media (max-width: 75rem) { .top { grid-template-columns: minmax(0, 1fr) auto; } .top.open { grid-template-columns: minmax(0, 1fr); } }
 	@media (max-width: 48rem) {
-		.top { grid-template-columns: 1fr; padding-top: 0; gap: 1rem; }
-		.face { grid-row: 1; justify-self: start; padding: 1rem; margin-left: -0.5rem; }
-		img { width: 7.5rem; height: 7.5rem; border-width: 4px; }
+		.top { grid-template-columns: minmax(0, 1fr); padding-top: 0; gap: 1rem; }
 		.facts ul { grid-template-columns: 1fr; }
 	}
 
 	@media print {
 		.hero { background: none; padding-bottom: 1rem; }
 		.top { grid-template-columns: 1fr 9rem; padding-top: 0; }
-		.face { padding: 0; }
-		.face::before { display: none; }
-		img { width: 9rem; height: 9rem; border: 0; }
 		.pitch { font-size: 1.1rem; margin-top: 0.8rem; }
 		.now { margin-top: 0.5rem; }
 		.mail { margin-top: 0.75rem; font-weight: 600; }

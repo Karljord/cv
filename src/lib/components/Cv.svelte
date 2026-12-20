@@ -24,7 +24,7 @@
 		requestAnimationFrame(() => (jumping = false));
 	}
 
-	// A link to a timeline entry, for example from the platform page, also opens it.
+	// A link to a timeline entry, also opens it.
 	onMount(() => {
 		const id = location.hash.slice(1);
 		if (entries.some((e) => e.id === id)) goTo(id);
@@ -43,7 +43,7 @@
 <Intro />
 <a class="skip no-print" href="#skills">{ui.skip[lang]}</a>
 <div class={['page', { jumping }]}>
-<Hero {lang} />
+<Hero {lang} onopen={goTo} />
 <main>
 	<Skills {lang} />
 	<Work {lang} onopen={goTo} />

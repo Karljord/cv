@@ -131,7 +131,7 @@ export const cases: { title: Text; before: Text; did: Text; after: Text; entry: 
 
 export type Area = 'integration' | 'platform' | 'code' | 'leadership' | 'ai';
 
-/** The competence map on the second page. Every skill needs a position in Competences.svelte. */
+/** The competence map around the portrait. Every skill needs a position in CompetenceMap.svelte. */
 export const areas: { id: Area; name: Text }[] = [
 	{ id: 'integration', name: { en: 'Integration', sv: 'Integration' } },
 	{ id: 'platform', name: { en: 'Platform', sv: 'Plattform' } },
@@ -469,11 +469,9 @@ export const ui = {
 	systems: { en: 'Systems and standards I have worked with', sv: 'System och standarder jag har arbetat med' },
 	andMore: { en: 'and many more', sv: 'och många fler' },
 	diagram: { en: 'A typical integration platform, the kind I build and run', sv: 'En typisk integrationsplattform, av det slag jag bygger och driver' },
-	mapLink: { en: 'See my competences as a map', sv: 'Se mina kompetenser som en karta' },
 	mapTitle: { en: 'My competences', sv: 'Mina kompetenser' },
-	mapIntro: { en: 'Select a skill to see where I used it.', sv: 'Välj en kompetens för att se var jag använt den.' },
-	usedIn: { en: 'Where I used it', sv: 'Här har jag använt den' },
-	back: { en: 'Back to the CV', sv: 'Tillbaka till CV:t' },
+	mapHint: { en: 'Select a skill to see where I used it', sv: 'Välj en kompetens för att se var jag använt den' },
+	latest: { en: 'most recently', sv: 'senast' },
 	work: { en: 'Selected work', sv: 'Utvalda uppdrag' },
 	before: { en: 'Starting point', sv: 'Utgångsläge' },
 	did: { en: 'What I did', sv: 'Vad jag gjorde' },
