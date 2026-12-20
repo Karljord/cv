@@ -1,4 +1,4 @@
-import { AS_OF, ui, type Entry, type Lang } from './cv';
+import { AS_OF, entries, ui, type Entry, type Lang, type SkillId } from './cv';
 
 /** Months since year 0 for a YYYY-MM string. */
 export const month = (ym: string) => {
@@ -8,6 +8,8 @@ export const month = (ym: string) => {
 
 /** Exclusive end month, so an entry covers [start, end). */
 export const endOf = (e: Entry) => month(e.end ?? AS_OF) + 1;
+
+export const entriesFor = (skill: SkillId) => entries.filter((e) => e.skills.includes(skill));
 
 const monthNames: Record<Lang, string[]> = {
 	en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],

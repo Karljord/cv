@@ -129,6 +129,42 @@ export const cases: { title: Text; before: Text; did: Text; after: Text; entry: 
 	}
 ];
 
+export type Area = 'integration' | 'platform' | 'code' | 'leadership' | 'ai';
+
+/** The competence map on the second page. Every skill needs a position in Competences.svelte. */
+export const areas: { id: Area; name: Text }[] = [
+	{ id: 'integration', name: { en: 'Integration', sv: 'Integration' } },
+	{ id: 'platform', name: { en: 'Platform', sv: 'Plattform' } },
+	{ id: 'code', name: { en: 'Code & data', sv: 'Kod & data' } },
+	{ id: 'leadership', name: { en: 'Leadership', sv: 'Ledarskap' } },
+	{ id: 'ai', name: { en: 'Next: AI', sv: 'Nästa: AI' } }
+];
+
+export const skills = [
+	{ id: 'api', area: 'integration', name: { en: 'API design & strategy', sv: 'API-design & strategi' } },
+	{ id: 'gateway', area: 'integration', name: { en: 'API gateways', sv: 'API-gateways' } },
+	{ id: 'mulesoft', area: 'integration', name: { en: 'MuleSoft', sv: 'MuleSoft' } },
+	{ id: 'camel', area: 'integration', name: { en: 'Apache Camel', sv: 'Apache Camel' } },
+	{ id: 'messaging', area: 'integration', name: { en: 'ActiveMQ / AMQ Broker', sv: 'ActiveMQ / AMQ Broker' } },
+	{ id: 'security', area: 'integration', name: { en: 'TLS, mTLS & certificates', sv: 'TLS, mTLS & certifikat' } },
+	{ id: 'kubernetes', area: 'platform', name: { en: 'Kubernetes', sv: 'Kubernetes' } },
+	{ id: 'openshift', area: 'platform', name: { en: 'OpenShift', sv: 'OpenShift' } },
+	{ id: 'cicd', area: 'platform', name: { en: 'CI/CD', sv: 'CI/CD' } },
+	{ id: 'gitops', area: 'platform', name: { en: 'GitOps', sv: 'GitOps' } },
+	{ id: 'linux', area: 'platform', name: { en: 'Linux / Unix', sv: 'Linux / Unix' } },
+	{ id: 'ansible', area: 'platform', name: { en: 'Ansible', sv: 'Ansible' } },
+	{ id: 'elastic', area: 'platform', name: { en: 'Elastic Stack', sv: 'Elastic Stack' } },
+	{ id: 'java', area: 'code', name: { en: 'Java', sv: 'Java' } },
+	{ id: 'go', area: 'code', name: { en: 'Go', sv: 'Go' } },
+	{ id: 'sql', area: 'code', name: { en: 'SQL & data platforms', sv: 'SQL & dataplattformar' } },
+	{ id: 'python', area: 'code', name: { en: 'Python', sv: 'Python' } },
+	{ id: 'people', area: 'leadership', name: { en: 'Leading teams', sv: 'Leda team' } },
+	{ id: 'architecture', area: 'leadership', name: { en: 'Technical lead & architecture', sv: 'Teknisk ledning & arkitektur' } },
+	{ id: 'product', area: 'leadership', name: { en: 'Product ownership', sv: 'Produktägarskap' } }
+] as const satisfies { id: string; area: Area; name: Text }[];
+
+export type SkillId = (typeof skills)[number]['id'];
+
 export type Entry = {
 	id: string;
 	kind: 'assignment' | 'background';
@@ -141,6 +177,7 @@ export type Entry = {
 	approx?: boolean;
 	summary: Text;
 	points: Record<Lang, string[]>;
+	skills: SkillId[];
 	tech: string[];
 };
 
@@ -173,6 +210,7 @@ export const entries: Entry[] = [
 				'Hanterar tjänster på Linuxservrar med Ansible.'
 			]
 		},
+		skills: ['api', 'gateway', 'mulesoft', 'camel', 'messaging', 'security', 'kubernetes', 'openshift', 'cicd', 'gitops', 'linux', 'ansible', 'elastic', 'java', 'architecture'],
 		tech: ['OpenShift', 'Kubernetes', 'Apache Camel', 'Quarkus', 'Mule 4', 'Anypoint Platform', 'Flex Gateway', 'AMQ Broker', 'Argo CD', 'Kustomize', 'Tekton', 'Jenkins', 'Ansible', 'Elastic Stack', 'RHEL', 'Java', 'Rust', 'mTLS', 'SHS', 'iipax']
 	},
 	{
@@ -198,6 +236,7 @@ export const entries: Entry[] = [
 				'Ansvarade för säkerhetsinitiativ och PoC:er samt spred kunskap om observability i organisationen.'
 			]
 		},
+		skills: ['kubernetes', 'elastic', 'people', 'product'],
 		tech: ['Elasticsearch', 'Kubernetes']
 	},
 	{
@@ -224,6 +263,7 @@ export const entries: Entry[] = [
 				'Hanterar tjänster på Linuxservrar med Ansible.'
 			]
 		},
+		skills: ['kubernetes', 'cicd', 'gitops', 'linux', 'ansible'],
 		tech: ['K3s', 'Kubernetes', 'Linux', 'Ansible', 'Traefik', 'Jenkins', 'Sonatype Nexus', 'GitOps']
 	},
 	{
@@ -249,6 +289,7 @@ export const entries: Entry[] = [
 				'Underhöll och förbättrade Anypoint-plattformen och dess gemensamma komponenter.'
 			]
 		},
+		skills: ['api', 'mulesoft', 'security', 'cicd', 'java', 'go', 'sql', 'architecture'],
 		tech: ['Mule 4', 'CloudHub', 'RAML', 'Java', 'Go', 'SQL Server', 'Docker', 'Bitbucket Pipelines', 'X.509']
 	},
 	{
@@ -275,6 +316,7 @@ export const entries: Entry[] = [
 				'Kartlade data mellan SAP, Salesforce och andra kritiska system mot en kanonisk modell.'
 			]
 		},
+		skills: ['api', 'sql', 'architecture'],
 		tech: ['API Management', 'OpenAPI', 'Snowflake', 'SAP', 'Salesforce', 'Postman']
 	},
 	{
@@ -292,6 +334,7 @@ export const entries: Entry[] = [
 			en: ['Implemented new requirements in existing applications.', 'Built new integrations and applications.'],
 			sv: ['Implementerade nya krav i befintliga applikationer.', 'Byggde nya integrationer och applikationer.']
 		},
+		skills: ['camel', 'java', 'python', 'sql', 'linux'],
 		tech: ['Java 11', 'Apache Camel', 'PostgreSQL', 'Python', 'XML/XSLT', 'SoapUI']
 	},
 	{
@@ -309,6 +352,7 @@ export const entries: Entry[] = [
 			en: ['Led the team’s agile work as Scrum Master.', 'Developed new key features for the test product.'],
 			sv: ['Ledde teamets agila arbete som Scrum Master.', 'Utvecklade nya nyckelfunktioner i testprodukten.']
 		},
+		skills: ['java', 'go', 'linux', 'people'],
 		tech: ['Go', 'Java', 'C', 'Unix', 'Jira', 'Scrum']
 	},
 	{
@@ -322,6 +366,7 @@ export const entries: Entry[] = [
 			sv: 'Konsult inom integration och plattform med bas i Karlstad. Uppdragen ovan sedan september 2021 har utförts här.'
 		},
 		points: { en: [], sv: [] },
+		skills: [],
 		tech: []
 	},
 	{
@@ -336,6 +381,7 @@ export const entries: Entry[] = [
 			sv: 'Konsult, med uppdrag inom telekom.'
 		},
 		points: { en: [], sv: [] },
+		skills: [],
 		tech: []
 	},
 	{
@@ -350,6 +396,7 @@ export const entries: Entry[] = [
 			sv: 'Tog fram ett internt testsystem för värmepumpar, med en prototyp för styrning och körning av tester.'
 		},
 		points: { en: [], sv: [] },
+		skills: [],
 		tech: []
 	},
 	{
@@ -364,6 +411,7 @@ export const entries: Entry[] = [
 			sv: 'Programmering, operativsystem, datakommunikation och databasteknik. Examensarbetet var en plattform för kontinuerlig integration.'
 		},
 		points: { en: [], sv: [] },
+		skills: [],
 		tech: []
 	},
 	{
@@ -389,6 +437,7 @@ export const entries: Entry[] = [
 				'Genomförde ledarskapsutbildning 2016.'
 			]
 		},
+		skills: ['people'],
 		tech: []
 	}
 ];
@@ -419,14 +468,12 @@ export const ui = {
 	skills: { en: 'What I do', sv: 'Det här gör jag' },
 	systems: { en: 'Systems and standards I have worked with', sv: 'System och standarder jag har arbetat med' },
 	andMore: { en: 'and many more', sv: 'och många fler' },
-	diagramLink: { en: 'See how an integration platform fits together', sv: 'Se hur en integrationsplattform hänger ihop' },
-	platformTitle: { en: 'How an integration platform fits together', sv: 'Så hänger en integrationsplattform ihop' },
-	platformIntro: { en: 'A typical setup, of the kind I build and run. Select a highlighted part to see what it does and what I did with it.', sv: 'Ett typiskt upplägg, av det slag jag bygger och driver. Välj en markerad del för att se vad den gör och vad jag gjort med den.' },
+	diagram: { en: 'A typical integration platform, the kind I build and run', sv: 'En typisk integrationsplattform, av det slag jag bygger och driver' },
+	mapLink: { en: 'See my competences as a map', sv: 'Se mina kompetenser som en karta' },
+	mapTitle: { en: 'My competences', sv: 'Mina kompetenser' },
+	mapIntro: { en: 'Select a skill to see where I used it.', sv: 'Välj en kompetens för att se var jag använt den.' },
+	usedIn: { en: 'Where I used it', sv: 'Här har jag använt den' },
 	back: { en: 'Back to the CV', sv: 'Tillbaka till CV:t' },
-	partWhat: { en: 'What it does', sv: 'Vad den gör' },
-	partWhy: { en: 'Why it was chosen', sv: 'Varför den valdes' },
-	partStack: { en: 'Stack', sv: 'Teknik' },
-	partWhere: { en: 'Where', sv: 'Var' },
 	work: { en: 'Selected work', sv: 'Utvalda uppdrag' },
 	before: { en: 'Starting point', sv: 'Utgångsläge' },
 	did: { en: 'What I did', sv: 'Vad jag gjorde' },
