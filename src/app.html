@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="%lang%">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#0a231c" />
+		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
+		%sveltekit.head%
+		<script>
+			// Start-up screen: once per visit, skipped by any input, deep link or reduced motion.
+			(function () {
+				var root = document.documentElement;
+				try {
+					if (sessionStorage.getItem('intro') || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+					sessionStorage.setItem('intro', '1');
+				} catch (e) {
+					return;
+				}
+				root.classList.add('intro');
+				var events = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+				var end = function () {
+					root.classList.remove('intro');
+					events.forEach(function (n) { removeEventListener(n, end); });
+				};
+				events.forEach(function (n) { addEventListener(n, end, { passive: true }); });
+				setTimeout(end, 2300);
+			})();
+		</script>
+	</head>
+	<body>
+		<div style="display: contents">%sveltekit.body%</div>
+	</body>
+</html>

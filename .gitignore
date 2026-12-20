@@ -1,0 +1,10 @@
+node_modules
+.svelte-kit
+build
+.DS_Store
+# Source CV: contains client names and the work address, keep it out of a public repo
+*.docx
+# Original portrait, the site uses src/lib/assets/portrait.jpg
+/*.webp
+# Working notes, local only
+/STATUS.md
