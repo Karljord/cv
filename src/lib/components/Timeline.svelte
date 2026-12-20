@@ -140,7 +140,12 @@
 		.row { display: block; padding: 0.6rem 0 0; }
 		.detail { display: block; visibility: visible; opacity: 1; padding: 0; }
 		.inner > :last-child { padding-bottom: 0.8rem; }
-		h3 + ul > li { break-inside: avoid; }
+		section { background: none; }
+		/* Entries may continue on the next page, but never right after their heading. */
+		.row { break-after: avoid; break-inside: avoid; }
+		.inner { overflow: visible; }
+		.inner li, .tech { break-inside: avoid; }
+		.inner > p { break-after: avoid; }
 		h3 { break-after: avoid; }
 	}
 </style>

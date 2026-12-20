@@ -75,7 +75,7 @@
 		.narrow .box:not(.core) { max-width: 7rem; }
 	}
 	@media print {
-		.blocks { gap: 1.5rem; margin-top: 1rem; }
+		.blocks { grid-template-columns: repeat(3, 1fr); max-width: none; gap: 1.5rem; margin-top: 1rem; }
 		h3 { font-size: 1.15rem; }
 		.next { margin-top: 1rem; padding-top: 0.6rem; font-size: 1rem; }
 		.sys { margin-top: 0.6rem; }
