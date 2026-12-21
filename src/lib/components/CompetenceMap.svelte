@@ -36,12 +36,15 @@
 	let selected = $state<SkillId | null>(null);
 	/** Opened with a click, so it stays when the pointer leaves. */
 	let pinned = $state(false);
+	/** The ring around the portrait invites a first look, and stops once the map has been opened. */
+	let seen = $state(false);
 	let timer: ReturnType<typeof setTimeout> | undefined;
 
 	function show(on: boolean) {
 		clearTimeout(timer);
 		open = on;
-		if (!on) { pinned = false; selected = null; }
+		if (on) seen = true;
+		else { pinned = false; selected = null; }
 	}
 	/** Hover only where the map fits beside the text. Elsewhere it would move the page under the pointer. */
 	const hovers = (e: PointerEvent) => e.pointerType === 'mouse' && matchMedia('(min-width: 75.01rem)').matches;
@@ -91,9 +94,10 @@
 				<div class="narrow"><Net w={350} h={620} nodes={narrow} {edges} node={spot} /></div>
 			</div>
 		{/if}
+		{#if !seen}<span class="pulse no-print"></span>{/if}
 		<button class="me" aria-expanded={open} aria-controls="map" onpointerenter={enter} onclick={toggle}>
 			<img src={portrait} alt={ui.portrait[lang]} />
-			<span class="tag no-print">{ui.mapTitle[lang]}</span>
+			<span class="tag no-print">{ui.mapTitle[lang]}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10" /></svg></span>
 		</button>
 	</div>
 	{#if open}
@@ -110,12 +114,19 @@
 	.sun { position: absolute; left: 50%; top: 50%; width: 24rem; aspect-ratio: 1; margin: -12rem; border-radius: 50%; background: #fbdfae; animation: sunrise 2.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
 	@keyframes sunrise { from { transform: translateY(14rem) scale(0.8); opacity: 0; } }
 
-	.me { --size: 18.6rem; position: absolute; left: 50%; top: 50%; width: var(--size); height: var(--size); translate: -50% -50%; padding: 0; border: 5px solid var(--paper); border-radius: 50%; background: var(--night); transition: width 0.45s cubic-bezier(0.3, 0, 0.15, 1), height 0.45s cubic-bezier(0.3, 0, 0.15, 1); }
+	.stage { --size: 18.6rem; }
+	.me { position: absolute; left: 50%; top: 50%; width: var(--size); height: var(--size); translate: -50% -50%; padding: 0; border: 5px solid var(--paper); border-radius: 50%; background: var(--night); transition: width 0.45s cubic-bezier(0.3, 0, 0.15, 1), height 0.45s cubic-bezier(0.3, 0, 0.15, 1); }
 	.me:focus-visible { border-radius: 50%; }
 	img { display: block; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-	.tag { position: absolute; left: 50%; bottom: -0.5rem; translate: -50% 0; padding: 0.45rem 1rem; border-radius: 6px; background: var(--night); color: var(--on-night); font-size: 1rem; font-weight: 600; line-height: 1.2; white-space: nowrap; transition: opacity 0.2s; }
-	.me:hover .tag { background: #184436; }
-	.open .me { --size: 8.5rem; border-width: 4px; }
+	.tag { position: absolute; left: 50%; top: calc(100% + 0.35rem); translate: -50% 0; display: flex; align-items: center; gap: 0.55rem; padding: 0.45rem 1rem; border-radius: 6px; background: var(--night); color: var(--on-night); font-size: 1rem; font-weight: 600; line-height: 1.2; white-space: nowrap; transition: opacity 0.2s; }
+	.tag svg { width: 0.75rem; height: 0.75rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+	.me:hover .tag { background: var(--spruce); }
+	/* Spreads from the edge of the portrait to just outside the sun. */
+	.pulse { position: absolute; left: 50%; top: 50%; width: var(--size); height: var(--size); translate: -50% -50%; border: 3px solid var(--copper); border-radius: 50%; opacity: 0; pointer-events: none; animation: pulse 3.2s ease-out 2.4s infinite; }
+	@keyframes pulse { 0% { transform: scale(0.98); opacity: 0.75; } 65%, 100% { transform: scale(1.36); opacity: 0; } }
+	@media (prefers-reduced-motion: reduce) { .pulse { display: none; } }
+	.stage.open { --size: 8.5rem; }
+	.open .me { border-width: 4px; }
 	.open .tag { opacity: 0; }
 
 	/* Reaches a little outside the stage, so opening it never moves the page. */
@@ -135,7 +146,7 @@
 		.stage { width: 17rem; }
 		.field { height: 17rem; }
 		.sun { width: 17rem; margin: -8.5rem; }
-		.me { --size: 13rem; }
+		.stage { --size: 13rem; }
 		.stage.open { width: 100%; max-width: 46rem; margin-inline: auto; }
 		.open .field { height: auto; }
 		.open .map { position: relative; top: 0; translate: none; }
@@ -145,21 +156,23 @@
 		.stage { grid-row: 1; width: 11rem; margin-left: -0.5rem; }
 		.field { height: 11rem; }
 		.sun { width: 11rem; margin: -5.5rem; }
-		.me { --size: 9rem; border-width: 4px; }
-		.tag { bottom: -0.4rem; font-size: 0.9rem; padding: 0.4rem 0.75rem; }
-		.stage.open { max-width: 26rem; }
-		.open .me { --size: 5.75rem; }
+		.stage { --size: 9rem; }
+		.me { border-width: 4px; }
+		.tag { top: calc(100% + 0.2rem); font-size: 0.9rem; padding: 0.4rem 0.75rem; }
+		.stage.open { --size: 5.75rem; max-width: 26rem; }
+		.stage:not(.open) { margin-bottom: 1rem; }
 		.wide { display: none; }
 		.narrow { display: block; }
 		.hub { font-size: 0.95rem; padding: 0.5rem 0.7rem; }
 		.skill { max-width: 9rem; font-size: 0.76rem; padding: 0.35rem 0.5rem; }
 	}
-	@media (max-width: 24rem) { .open .me { --size: 4.75rem; } .hub { font-size: 0.85rem; padding-inline: 0.55rem; } .skill { font-size: 0.72rem; padding-inline: 0.4rem; } }
+	@media (max-width: 24rem) { .stage.open { --size: 4.75rem; } .hub { font-size: 0.85rem; padding-inline: 0.55rem; } .skill { font-size: 0.72rem; padding-inline: 0.4rem; } }
 
 	@media print {
 		.stage { width: 9rem; }
 		.field { height: 9rem; }
 		.sun { display: none; }
-		.me, .open .me { --size: 9rem; border: 0; }
+		.stage, .stage.open { --size: 9rem; }
+		.me, .open .me { border: 0; }
 	}
 </style>

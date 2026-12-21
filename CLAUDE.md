@@ -26,7 +26,7 @@ Värmland at dusk: forest ridges, mist, sun behind the portrait, and a river run
 Leo has asked for **less** visual noise several times. These were tried and removed, so don't bring them back: an always visible competence map (it only opens on demand), rolling sentence, tabs with a diagram each, skill buttons, systems line on the first screen, contour lines, background grid, Karlstad label with coordinates, year bars for skills.
 
 - Say each thing once on the CV page. Before adding something, check where it already says it.
-- The only thing that moves on its own after the page has loaded is the dots on the river. The river also fills as you scroll.
+- Only two things move on their own after the page has loaded: the dots on the river, and the ring around the portrait, which stops once the competence map has been opened. The river also fills as you scroll.
 - The first screen (hero and proof points) should fit in 1440×900 without scrolling.
 - Headings and body text use Schibsted Grotesk. The `.mono` class (Red Hat Mono) is only for technical details: systems, technology, dates and diagram labels.
 - Colours are variables in `src/app.css`. "What I do" overrides them for its dark theme at the top of the styles in `Skills.svelte`.
